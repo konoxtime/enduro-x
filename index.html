@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>ENDuro X — эндуро-мотоциклы</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Oswald:wght@500;700&display=swap">
+<style>
+:root{--bg:#05020c;--s:#120a24cc;--s2:#1b1036;--l:#33235c;--g:#c6ff00;--t:#f2f2f2;--m:#9a9a9a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--t);font:400 16px/1.55 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.dis{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;margin:0;line-height:1.05;letter-spacing:.5px}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.w{max-width:1200px;margin:0 auto;padding:0 20px}
+.pg{animation:up .5s ease both}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fl{50%{transform:translateY(-12px) rotate(-1deg)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes pu{0%{box-shadow:0 0 0 0 #c6ff0066}100%{box-shadow:0 0 0 18px #c6ff0000}}
+header.nav{position:sticky;top:0;z-index:50;background:#07030feb;backdrop-filter:blur(12px);border-bottom:1px solid var(--l)}
+.nav .w{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font:700 26px Oswald,sans-serif;cursor:pointer;letter-spacing:1px}.logo b{color:var(--g)}
+.links{display:flex;gap:4px;margin-left:auto}
+.links a,.links button{background:none;border:0;padding:8px 12px;cursor:pointer;color:var(--m);font-weight:600;font-size:14px;text-transform:uppercase;border-radius:6px;transition:.2s}
+.links a:hover,.links a.on{color:var(--g)}
+.srch{position:relative}.srch input{background:var(--s2);border:1px solid var(--l);border-radius:30px;padding:8px 14px;width:190px;outline:0;transition:.2s}
+.srch input:focus{border-color:var(--g);width:230px}
+.badge{background:var(--g);color:#000;border-radius:20px;padding:0 7px;font-size:12px;margin-left:4px}
+.burger{display:none;background:none;border:1px solid var(--l);border-radius:8px;width:44px;height:44px;margin-left:auto;cursor:pointer;font-size:22px}
+.mm{position:fixed;inset:0;z-index:80;background:#07030ff5;display:flex;flex-direction:column;padding:24px;gap:6px;transform:translateX(100%);transition:.35s;overflow:auto}
+.mm.o{transform:none}.mm a{font:700 34px Oswald;text-transform:uppercase;padding:8px 0;border-bottom:1px solid var(--l)}.mm a:hover{color:var(--g)}
+.mm .x{align-self:flex-end;background:none;border:0;font-size:32px;cursor:pointer}
+.mm a{opacity:0;transform:translateX(40px);transition:opacity .6s ease,transform .6s ease,color .2s}.mm.o a{opacity:1;transform:none}
+.mm.o a:nth-child(3){transition-delay:.15s}.mm.o a:nth-child(4){transition-delay:.23s}.mm.o a:nth-child(5){transition-delay:.31s}.mm.o a:nth-child(6){transition-delay:.39s}.mm.o a:nth-child(7){transition-delay:.47s}.mm.o a:nth-child(8){transition-delay:.55s}
+.links a{animation:up .7s ease both}.links a:nth-child(2){animation-delay:.1s}.links a:nth-child(3){animation-delay:.2s}.links a:nth-child(4){animation-delay:.3s}.links a:nth-child(5){animation-delay:.4s}.links a:nth-child(6){animation-delay:.5s}
+.btn{background:var(--g);color:#000;border:2px solid var(--g);padding:12px 22px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.2s;font-size:14px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn.ghost{background:transparent;color:var(--t);border-color:var(--l)}.btn.ghost:hover,.btn.ghost.on{border-color:var(--g);color:var(--g)}
+.hero{position:relative;min-height:calc(100vh - 64px);min-height:calc(100svh - 64px);display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 70% 45%,#a855f733,transparent 55%)}
+.hero::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,#ffffff06 60px 62px)}
+.hero .w{position:relative;display:grid;grid-template-columns:1fr 1.1fr;gap:20px;align-items:center}
+.hero h1{font-size:clamp(46px,8vw,104px);font-weight:700}.hero h1 span{color:var(--g);display:block;-webkit-text-stroke:0}
+.hero p{color:var(--m);font-size:clamp(17px,2vw,22px);max-width:460px;margin:18px 0 28px}
+.hero .bike{width:100%;animation:fl 5s ease-in-out infinite;filter:drop-shadow(0 30px 40px #c6ff0033)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--l);border-block:1px solid var(--l)}
+.stats div{background:var(--s);padding:22px;text-align:center}.stats b{display:block;font:700 40px Oswald;color:var(--g)}.stats span{color:var(--m);font-size:13px;text-transform:uppercase}
+.mq{overflow:hidden;border-bottom:1px solid var(--l);background:var(--g);color:#000}
+.mq div{display:flex;width:max-content;animation:mq 28s linear infinite}.mq button{background:none;border:0;font:700 28px Oswald;padding:12px 32px;text-transform:uppercase;cursor:pointer}.mq button:hover{text-decoration:underline}
+section.sec{padding:72px 0}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.hd h2{font-size:clamp(30px,5vw,54px)}.hd h2 i{color:var(--g);font-style:normal}.hd p{color:var(--m);margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:20px}
+.card{background:var(--s);border:1px solid var(--l);transition:.3s;display:flex;flex-direction:column;overflow:hidden}
+.card:hover{border-color:var(--g);transform:translateY(-6px);box-shadow:0 18px 40px #0008}
+.ph{position:relative;aspect-ratio:4/3;background:radial-gradient(circle at 50% 60%,#2a3510,#111 70%);cursor:pointer;display:grid;place-items:center;overflow:hidden}
+.ph .bike{width:92%;transition:.5s}.card:hover .bike{transform:scale(1.08) translateX(6px)}
+.tag{position:absolute;left:10px;top:10px;background:#000c;border:1px solid var(--l);padding:2px 10px;font-size:12px;font-weight:600}
+.ico{position:absolute;right:10px;top:10px;width:38px;height:38px;border-radius:50%;border:1px solid var(--l);background:#000c;cursor:pointer;font-size:18px;color:var(--m);transition:.2s}
+.ico.on{color:#ff3b5c;border-color:#ff3b5c}.ico:hover{transform:scale(1.15)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}.cb small{color:var(--g);font-weight:600;text-transform:uppercase;letter-spacing:2px}
+.cb h3{font-size:24px}.cb p{color:var(--m);font-size:14px;margin:0;flex:1}
+.sp{display:flex;gap:16px;color:var(--m);font-size:14px}.sp b{color:var(--t);font-size:18px}
+.pr{font:700 26px Oswald;color:var(--g)}.cb .btn{padding:10px 14px;flex:1;font-size:12px}
+.fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--s);border:1px solid var(--l);padding:18px;margin-bottom:26px}
+.fl label{display:flex;flex-direction:column;gap:5px;font-size:12px;color:var(--m);text-transform:uppercase;font-weight:600}
+.fl select,.fl input[type=text],.fl input[type=search]{background:var(--s2);border:1px solid var(--l);padding:10px;border-radius:6px;outline:0;color:var(--t)}
+.fl select:focus,.fl input:focus{border-color:var(--g)}input[type=range]{accent-color:var(--g);width:100%}
+.empty{text-align:center;padding:60px 0;color:var(--m)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}.tabs button{background:var(--s);border:1px solid var(--l);padding:10px 18px;cursor:pointer;font-weight:600;text-transform:uppercase;font-size:13px;transition:.2s}
+.tabs button.on,.tabs button:hover{background:var(--g);color:#000;border-color:var(--g)}
+.tile{background:var(--s);border:1px solid var(--l);padding:24px;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
+.tile:hover{border-color:var(--g);transform:translateY(-4px)}.tile .n{font:700 54px Oswald;color:#ffffff10;position:absolute;right:12px;top:0}.tile h3{font-size:24px;margin-bottom:8px}.tile p{color:var(--m);margin:0;font-size:14px}
+.li{display:flex;gap:18px;background:var(--s);border:1px solid var(--l);padding:18px;margin-bottom:12px;align-items:center}
+.li .n{font:700 40px Oswald;color:var(--g);min-width:48px}.li p{margin:2px 0 0;color:var(--m);font-size:14px}.li h3{font-size:20px}.li .sc{margin-left:auto;font:700 26px Oswald;white-space:nowrap}
+.sc small{color:var(--m);font-size:12px}
+.tw{overflow-x:auto;border:1px solid var(--l)}table{border-collapse:collapse;width:100%;min-width:560px;background:var(--s)}
+th,td{padding:14px;border-bottom:1px solid var(--l);text-align:left}th{color:var(--m);font-weight:600;font-size:13px;text-transform:uppercase;width:160px}td.best{color:var(--g);font-weight:700}
+.det{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:start}.det .ph{cursor:default;border:1px solid var(--l);aspect-ratio:4/3}
+.det h1{font-size:clamp(36px,5vw,60px)}.back{background:none;border:0;color:var(--m);cursor:pointer;margin-bottom:14px}.back:hover{color:var(--g)}
+form{display:grid;gap:12px;background:var(--s);border:1px solid var(--l);padding:26px}
+form input,form select,form textarea{background:var(--s2);border:1px solid var(--l);padding:12px;border-radius:6px;outline:0;width:100%}form input:focus,form textarea:focus,form select:focus{border-color:var(--g)}
+.ok{border:1px solid var(--g);color:var(--g);padding:14px;font-weight:600}.er{color:#ff6b6b;font-size:14px}
+.cmpbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:var(--s2);border:1px solid var(--g);padding:10px 16px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 40px #000;animation:up .3s;max-width:calc(100% - 24px)}
+.cmpbar .btn{padding:8px 16px}
+.chat{position:fixed;right:14px;bottom:calc(90px + env(safe-area-inset-bottom,0px));z-index:55;display:flex;flex-direction:column;gap:10px}
+.chat a{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:700 15px Oswald;color:#fff;animation:pu 2.2s infinite;transition:.2s}.chat a:hover{transform:scale(1.12)}
+.wa{background:#25d366}.tg{background:#229ed9}
+footer{border-top:1px solid var(--l);padding:40px 0 100px;color:var(--m);font-size:14px;background:var(--s)}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a:hover{color:var(--g)}
+.cta{background:linear-gradient(120deg,#c6ff00,#7fb800);color:#000;padding:50px 30px;display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}.cta h2{font-size:clamp(28px,4vw,46px)}.cta .btn{background:#000;color:var(--g);border-color:#000}
+.bn{background:var(--g);color:#000;text-align:center;padding:8px 16px;font-weight:600}.fl input[type=number]{background:var(--s2);border:1px solid var(--l);padding:10px;border-radius:6px;outline:0;color:var(--t)}
+@media(max-width:900px){.links,.nav .srch{display:none}.burger{display:block}.hero .w,.det{grid-template-columns:1fr}.hero{text-align:center}.hero p{margin-inline:auto}.hero .row{justify-content:center}.stats{grid-template-columns:repeat(2,1fr)}.hero .bike{order:-1}}
+@media(max-width:520px){.li{flex-wrap:wrap}.li .sc{margin-left:66px}section.sec{padding:48px 0}.chat a{width:46px;height:46px}}
+.rv{transition:opacity .9s ease,transform .9s ease}.rv:not(.in){opacity:0;transform:translateY(32px)}
+.cosmos{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 15% 0,#4a1a8a 0,transparent 55%),radial-gradient(ellipse at 90% 85%,#34106a 0,transparent 55%),radial-gradient(ellipse at 50% 50%,#12062a,#05020c 80%)}
+.st{position:absolute;inset:-50%;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#e9d5ff,transparent),radial-gradient(1.5px 1.5px at 160px 70px,#fff,transparent),radial-gradient(1px 1px at 60px 180px,#c4b5fd,transparent);background-size:200px 200px;animation:tw 4s ease-in-out infinite alternate}
+.st.s2{background-size:290px 290px;opacity:.6;animation-duration:6s;animation-delay:-2s}
+@keyframes tw{from{opacity:.3}to{opacity:1}}@keyframes sp{to{background-position:240px 0}}@keyframes dr{to{transform:translateY(-26px)}}
+.pl{position:absolute;border-radius:50%;opacity:.85;animation:dr 12s ease-in-out infinite alternate}
+.pl::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(ellipse 60px 22px at 40px 50px,var(--b1) 0,transparent 70%),radial-gradient(ellipse 80px 26px at 150px 120px,var(--b2) 0,transparent 70%),radial-gradient(ellipse 50px 18px at 90px 190px,var(--b1),transparent 70%);background-size:240px 240px;animation:sp 18s linear infinite}
+.pl::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset -35px -25px 70px #000d,inset 10px 8px 30px #ffffff2a}
+.p1{width:clamp(150px,26vw,320px);aspect-ratio:1;right:4%;top:10%;--b1:#d8b4fe;--b2:#5b21b6;background:#7e22ce;box-shadow:0 0 90px #a855f766}
+.p2{width:clamp(90px,15vw,180px);aspect-ratio:1;left:5%;bottom:10%;--b1:#f9a8d4;--b2:#be185d;background:#a21caf;box-shadow:0 0 70px #d946ef55;animation-delay:-5s}
+.p2::before{animation-duration:11s}.p2 b{position:absolute;left:-45%;right:-45%;top:36%;bottom:36%;border:6px solid #f5d0fe80;border-radius:50%;transform:rotate(-18deg);z-index:2;box-shadow:0 0 18px #e879f9aa}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="cosmos" aria-hidden="true"><i class="st"></i><i class="st s2"></i><i class="pl p1"></i><i class="pl p2"><b></b></i></div>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script>
+const {useState,useMemo,useEffect}=React;
+const h=htm.bind(React.createElement);
+
+/* ---------- ДАННЫЕ ---------- */
+const raw=[
+["KAYO","T4 250",250,24,1150000,2024,"new",8.1,"Доступный кроссовый байк с 6-ступенчатой КПП — лучший старт для новичка."],
+["KAYO","K6-R 250",250,26,1390000,2025,"new",8.4,"Алюминиевая рама, инвертированная вилка и 21/18 колёса для серьёзных трасс."],
+["BSE","Z5 250",250,23,990000,2024,"new",7.9,"Лёгкий эндуро с мягкой подвеской и электростартером. Отличная цена."],
+["BSE","RX3 Pro 300",300,29,1250000,2022,"used",8.0,"Мощный китайский эндуро с хорошей эргономикой, один владелец."],
+["Motoland","XT 250 Enduro",250,21,820000,2023,"new",7.6,"Надёжный универсал для леса, грунтовок и первых соревнований."],
+["Motoland","XT 300 Pro",300,28,1090000,2021,"used",7.8,"Тяговитый мотор и усиленная рама, ухоженный экземпляр."],
+["KTM","300 EXC TPI",293,54,6900000,2024,"new",9.6,"Двухтактный король эндуро с впрыском: мгновенный отклик и лёгкость."],
+["KTM","250 EXC-F",249,40,3900000,2021,"used",9.0,"Четырёхтактный спортивный эндуро, свежая замена поршня."],
+["Husqvarna","TE 300",293,54,7200000,2024,"new",9.5,"Премиальный двухтактник с гидравлическим сцеплением Magura."],
+["Husqvarna","FE 350",349,42,4800000,2023,"used",9.1,"Идеальный баланс мощности и управляемости, пробег до 200 мото-часов."],
+["Yamaha","WR250F",250,40,5900000,2024,"new",9.2,"Легенда эндуро: точная подвеска KYB и бескомпромиссная надёжность."],
+["Yamaha","WR450F",450,55,4600000,2022,"used",9.3,"Мощный 450-й с электростартером — для настоящих гонщиков."],
+["Honda","CRF450RX",450,55,6200000,2024,"new",9.4,"Кроссовый характер с настройками под лес и жёсткие кросс-кантри."],
+["Honda","CRF300L",286,27,3700000,2023,"new",8.2,"Универсальный эндуро с уличной легализацией и малым расходом."],
+["Kawasaki","KX250X",249,38,5400000,2024,"new",9.0,"Кросс-кантри мотоцикл с передовой электроникой и мощным мотором."],
+["Kawasaki","KLX230R",233,20,2400000,2022,"used",7.7,"Простой и прочный эндуро для обучения техники и дальних прогулок."]
+];
+const DEFB=raw.map((a,i)=>({id:i+1,brand:a[0],name:a[1],cc:a[2],hp:a[3],price:a[4],year:a[5],cond:a[6],r:a[7],desc:a[8]}));
+let bikes=DEFB,BRANDS=[];
+const setBikes=l=>{bikes=l;BRANDS=[...new Set(l.map(b=>b.brand))]};
+setBikes(DEFB);
+
+const BC={KAYO:"#ff5a1f",BSE:"#2d9cff",Motoland:"#ffd400",KTM:"#ff6a00",Husqvarna:"#e8e8e8",Yamaha:"#2a62ff",Honda:"#ff2a2a",Kawasaki:"#3ddc4b"};
+const money=n=>n.toLocaleString("ru-RU")+" ₸";
+const full=b=>b.brand+" "+b.name;
+let WA="https://wa.me/77010000000",TG="https://t.me/endurox_kz";
+
+const G={
+ tips:[["Начните с 125–250 см³","Лёгкий мотоцикл прощает ошибки и быстрее учит технике."],["Экипировка — до покупки байка","Шлем, очки, наколенники и ботинки — минимум для первого выезда."],["Учитесь стоя","Стойка на подножках — основа контроля в песке, корнях и камнях."],["Работайте сцеплением и газом","Плавная подача газа спасает от пробуксовки и падений."],["Ездите с напарником","В лесу всегда нужен тот, кто поможет, если застряли."]],
+ gear:[["Шлем эндуро","от 45 000 ₸","Лёгкий, с козырьком и вентиляцией."],["Очки","от 12 000 ₸","Защита от пыли и грязи, сменные линзы."],["Боты","от 90 000 ₸","Жёсткая защита голени и щиколотки."],["Защита тела","от 35 000 ₸","Черепаха, наколенники, налокотники."],["Джерси и штаны","от 40 000 ₸","Прочная ткань, свобода движений."],["Рюкзак с гидропаком","от 25 000 ₸","Вода и инструмент всегда под рукой."]],
+ service:[["Масло и фильтр","Каждые 10–15 мото-часов; для 2T — смесь строго по инструкции."],["Воздушный фильтр","Чистка после каждой пыльной поездки — залог долгой жизни мотора."],["Цепь и звёзды","Смазка каждые 200 км, натяжка по зазору 30–40 мм."],["Подвеска","Замена масла и сальников вилки раз в сезон."],["Тормоза","Проверка колодок и замена жидкости раз в год."]],
+ reviews:[["KTM 300 EXC TPI: король дебрей","Мотор без вибраций, невесомый руль и тяга с самого низа. Идеален для хард-эндуро."],["Yamaha WR250F: классика","Стабильная, предсказуемая и простая в обслуживании — выбор на годы."],["KAYO K6-R: лучший за свои деньги","Удивительно хорошее оснащение за небольшую цену, подойдёт новичкам."]],
+ news:[["12 дек 2026","Открыт зимний сезон эндуро в предгорьях Заилийского Алатау"],["5 дек 2026","KTM представила линейку EXC 2027 с обновлённой подвеской"],["28 ноя 2026","Чемпионат Казахстана по кросс-кантри: итоги сезона"],["19 ноя 2026","Husqvarna расширяет дилерскую сеть в Центральной Азии"]]
+};
+const SECT=[["rating","Рейтинг лучших","Топ эндуро по оценке редакции"],["tips","Советы новичкам","Как стартовать безопасно"],["gear","Экипировка","Что нужно для первого выезда"],["service","Обслуживание","Ремонт и уход за мотоциклом"],["reviews","Обзоры","Тесты и впечатления"],["news","Новости","События мира эндуро"]];
+
+/* ---------- ИЛЛЮСТРАЦИЯ ---------- */
+const Bike=({c="#c6ff00"})=>h`<svg viewBox="0 0 400 240" class="bike" aria-hidden="true">
+<g fill="none"><circle cx="90" cy="168" r="50" stroke="#1a1a1a" stroke-width="13"/><circle cx="90" cy="168" r="43" stroke="#666" stroke-width="2"/><circle cx="90" cy="168" r="30" stroke="#444" stroke-width="2" stroke-dasharray="3 5"/>
+<circle cx="310" cy="168" r="50" stroke="#1a1a1a" stroke-width="13"/><circle cx="310" cy="168" r="43" stroke="#666" stroke-width="2"/><circle cx="310" cy="168" r="30" stroke="#444" stroke-width="2" stroke-dasharray="3 5"/>
+<path d="M90 168 L170 150" stroke="#777" stroke-width="7"/><path d="M310 168 L284 92" stroke="#999" stroke-width="7"/><path d="M265 84 L292 88" stroke="#ddd" stroke-width="5"/>
+<path d="M135 112 L152 156" stroke="${c}" stroke-width="5"/><path d="M180 165 L125 150 L68 128" stroke="#888" stroke-width="7"/>
+<path d="M288 100 L326 112" stroke="${c}" stroke-width="6"/></g>
+<rect x="160" y="130" width="78" height="46" rx="8" fill="#2c2c2c" stroke="#555"/>
+<path d="M150 118 Q175 86 238 98 L272 104 L254 130 L158 134Z" fill="${c}"/>
+<path d="M92 112 L152 106 L164 126 L100 130Z" fill="#222" stroke="#444"/><path d="M80 120 L98 104 L124 110" fill="none" stroke="${c}" stroke-width="5"/>
+<circle cx="90" cy="168" r="6" fill="#aaa"/><circle cx="310" cy="168" r="6" fill="#aaa"/></svg>`;
+
+/* ---------- КОМПОНЕНТЫ ---------- */
+function Search({v,on}){return h`<div class="srch"><input type="search" placeholder="Поиск мотоцикла…" value=${v} onInput=${e=>on(e.target.value)} aria-label="Поиск"/></div>`}
+
+function Card({b,fav,cmp,go,tf,tc}){return h`<article class="card">
+<div class="ph" onClick=${()=>go("bike-"+b.id)}><${Bike} c=${BC[b.brand]}/><span class="tag">${b.cond==="new"?"НОВЫЙ":"Б/У"} · ${b.year}</span>
+<button class=${"ico"+(fav?" on":"")} aria-label="В избранное" onClick=${e=>{e.stopPropagation();tf(b.id)}}>${fav?"♥":"♡"}</button></div>
+<div class="cb"><small>${b.brand}</small><h3>${b.name}</h3>
+<div class="sp"><span><b>${b.cc}</b> см³</span><span><b>${b.hp}</b> л.с.</span><span>★ ${b.r}</span></div>
+<p>${b.desc}</p><div class="pr">${money(b.price)}</div>
+<div class="row"><button class="btn" onClick=${()=>go("bike-"+b.id)}>Подробнее</button><button class=${"btn ghost"+(cmp?" on":"")} onClick=${()=>tc(b.id)}>${cmp?"✓ Сравнение":"+ Сравнить"}</button></div></div></article>`}
+
+function Home({go,P,setF}){
+ const top=[...bikes].sort((a,b)=>b.r-a.r).slice(0,4);
+ const mq=[...BRANDS,...BRANDS,...BRANDS,...BRANDS];
+ return h`<div class="pg">
+<section class="hero"><div class="w"><div><h1 class="dis">Покоряй<span>бездорожье</span></h1>
+<p>Твоя свобода начинается за пределами асфальта</p>
+<div class="row"><button class="btn" onClick=${()=>go("catalog")}>Выбрать мотоцикл</button><button class="btn ghost" onClick=${()=>go("catalog")}>Смотреть каталог</button></div></div>
+<${Bike} c="#c6ff00"/></div></section>
+<div class="stats"><div><b>${bikes.length}</b><span>моделей</span></div><div><b>${BRANDS.length}</b><span>брендов</span></div><div><b>${Math.max(...bikes.map(b=>b.hp))}</b><span>макс. л.с.</span></div><div><b>24/7</b><span>поддержка</span></div></div>
+<div class="mq"><div>${mq.map((b,i)=>h`<button key=${i} onClick=${()=>{setF(f=>({...f,brand:b}));go("catalog")}}>${b} ✦</button>`)}</div></div>
+<section class="sec"><div class="w"><div class="hd"><div><h2>Хиты <i>каталога</i></h2><p>Мотоциклы с лучшим рейтингом редакции</p></div><button class="btn ghost" onClick=${()=>go("catalog")}>Весь каталог →</button></div>
+<div class="grid">${top.map(b=>h`<${Card} key=${b.id} b=${b} go=${go} fav=${P.fav.includes(b.id)} cmp=${P.cmp.includes(b.id)} tf=${P.tf} tc=${P.tc}/>`)}</div></div></section>
+<section class="sec" style=${{background:"var(--s)"}}><div class="w"><div class="hd"><div><h2>Мир <i>эндуро</i></h2><p>Всё, что нужно знать райдеру</p></div></div>
+<div class="grid">${SECT.map((s,i)=>h`<div class="tile" key=${s[0]} onClick=${()=>go("guide-"+s[0])}><span class="n">0${i+1}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`)}</div></div></section>
+<section class="sec"><div class="w"><div class="cta"><div><h2>Не знаешь, какой выбрать?</h2><p>Напиши нам — подберём мотоцикл под твой стиль и бюджет.</p></div><button class="btn" onClick=${()=>go("contact")}>Получить консультацию</button></div></div></section></div>`}
+
+function Catalog({f,setF,P,go}){
+ const set=(k,v)=>setF(o=>({...o,[k]:v}));
+ const list=useMemo(()=>{
+  const q=f.q.trim().toLowerCase();
+  let r=bikes.filter(b=>(!q||(full(b)+" "+b.desc).toLowerCase().includes(q))&&(!f.brand||b.brand===f.brand)&&(!f.cond||b.cond===f.cond)&&b.price<=f.max&&(!f.year||b.year>=+f.year)&&(!f.cc||(f.cc==="a"?b.cc<=250:f.cc==="b"?b.cc>250&&b.cc<=350:b.cc>350)));
+  const s={p1:(a,b)=>a.price-b.price,p2:(a,b)=>b.price-a.price,hp:(a,b)=>b.hp-a.hp,r:(a,b)=>b.r-a.r}[f.sort];
+  return s?[...r].sort(s):r},[f]);
+ return h`<div class="pg"><section class="sec"><div class="w"><div class="hd"><div><h2>Каталог <i>мотоциклов</i></h2><p>Найдено: ${list.length}</p></div></div>
+<div class="fl">
+<label>Поиск<input type="search" placeholder="Модель или бренд" value=${f.q} onInput=${e=>set("q",e.target.value)}/></label>
+<label>Производитель<select value=${f.brand} onChange=${e=>set("brand",e.target.value)}><option value="">Все</option>${BRANDS.map(b=>h`<option key=${b}>${b}</option>`)}</select></label>
+<label>Объём двигателя<select value=${f.cc} onChange=${e=>set("cc",e.target.value)}><option value="">Любой</option><option value="a">до 250 см³</option><option value="b">251–350 см³</option><option value="c">свыше 350 см³</option></select></label>
+<label>Год выпуска<select value=${f.year} onChange=${e=>set("year",e.target.value)}><option value="">Любой</option><option value="2020">2020 и новее</option><option value="2022">2022 и новее</option><option value="2024">2024 и новее</option></select></label>
+<label>Состояние<select value=${f.cond} onChange=${e=>set("cond",e.target.value)}><option value="">Любое</option><option value="new">Новый</option><option value="used">Б/У</option></select></label>
+<label>Сортировка<select value=${f.sort} onChange=${e=>set("sort",e.target.value)}><option value="pop">По умолчанию</option><option value="p1">Дешевле</option><option value="p2">Дороже</option><option value="hp">Мощнее</option><option value="r">По рейтингу</option></select></label>
+<label>Цена до: ${money(f.max)}<input type="range" min="500000" max="8000000" step="100000" value=${f.max} onInput=${e=>set("max",+e.target.value)}/></label>
+<label>&nbsp;<button class="btn ghost" onClick=${()=>setF(DEF)}>Сбросить</button></label></div>
+${list.length?h`<div class="grid">${list.map(b=>h`<${Card} key=${b.id} b=${b} go=${go} fav=${P.fav.includes(b.id)} cmp=${P.cmp.includes(b.id)} tf=${P.tf} tc=${P.tc}/>`)}</div>`:h`<div class="empty"><h3>Ничего не найдено</h3><p>Измените фильтры или сбросьте их.</p></div>`}
+</div></section></div>`}
+const DEF={q:"",brand:"",cc:"",year:"",cond:"",max:8000000,sort:"pop"};
+
+function Detail({id,P,go,setInq}){
+ const b=bikes.find(x=>x.id===id);if(!b)return h`<div class="w empty"><h3>Мотоцикл не найден</h3></div>`;
+ const sim=bikes.filter(x=>x.id!==b.id).sort((p,q)=>Math.abs(p.price-b.price)-Math.abs(q.price-b.price)).slice(0,3);
+ const fav=P.fav.includes(b.id),cmp=P.cmp.includes(b.id);
+ const rows=[["Производитель",b.brand],["Объём двигателя",b.cc+" см³"],["Мощность",b.hp+" л.с."],["Год выпуска",b.year],["Состояние",b.cond==="new"?"Новый":"Б/У"],["Рейтинг редакции","★ "+b.r+" / 10"]];
+ return h`<div class="pg"><section class="sec"><div class="w"><button class="back" onClick=${()=>go("catalog")}>← Назад в каталог</button>
+<div class="det"><div class="ph"><${Bike} c=${BC[b.brand]}/><span class="tag">${b.cond==="new"?"НОВЫЙ":"Б/У"} · ${b.year}</span></div>
+<div><small style=${{color:"var(--g)",letterSpacing:"2px",fontWeight:600}}>${b.brand.toUpperCase()}</small><h1>${b.name}</h1><p style=${{color:"var(--m)"}}>${b.desc}</p>
+<div class="pr" style=${{fontSize:"40px",margin:"14px 0"}}>${money(b.price)}</div>
+<div class="tw" style=${{marginBottom:"20px"}}><table><tbody>${rows.map(r=>h`<tr key=${r[0]}><th>${r[0]}</th><td>${r[1]}</td></tr>`)}</tbody></table></div>
+<div class="row"><button class="btn" onClick=${()=>{setInq(full(b));go("contact")}}>Заказать</button><button class=${"btn ghost"+(fav?" on":"")} onClick=${()=>P.tf(b.id)}>${fav?"♥ В избранном":"♡ В избранное"}</button><button class=${"btn ghost"+(cmp?" on":"")} onClick=${()=>P.tc(b.id)}>${cmp?"✓ В сравнении":"+ Сравнить"}</button></div></div></div>
+<div class="hd" style=${{marginTop:"56px"}}><h2>Похожие <i>модели</i></h2></div>
+<div class="grid">${sim.map(x=>h`<${Card} key=${x.id} b=${x} go=${go} fav=${P.fav.includes(x.id)} cmp=${P.cmp.includes(x.id)} tf=${P.tf} tc=${P.tc}/>`)}</div></div></section></div>`}
+
+function Compare({P,go}){
+ const L=P.cmp.map(i=>bikes.find(b=>b.id===i)).filter(Boolean);
+ const R=[["Цена",b=>money(b.price),b=>b.price,-1],["Объём","b=>b.cc+' см³'",b=>b.cc,1],["Мощность",b=>b.hp+" л.с.",b=>b.hp,1],["Год",b=>b.year,b=>b.year,1],["Состояние",b=>b.cond==="new"?"Новый":"Б/У",null,0],["Рейтинг",b=>"★ "+b.r,b=>b.r,1],["Цена за 1 л.с.",b=>money(Math.round(b.price/b.hp)),b=>b.price/b.hp,-1]];
+ R[1][1]=b=>b.cc+" см³";
+ if(L.length<2)return h`<div class="pg"><section class="sec"><div class="w empty"><h2>Сравнение <i style=${{color:"var(--g)",fontStyle:"normal"}}>моделей</i></h2><p>Добавьте минимум 2 мотоцикла (до 4) кнопкой «+ Сравнить» в каталоге. Сейчас выбрано: ${L.length}.</p><button class="btn" onClick=${()=>go("catalog")}>Перейти в каталог</button></div></section></div>`;
+ return h`<div class="pg"><section class="sec"><div class="w"><div class="hd"><h2>Сравнение <i>моделей</i></h2><button class="btn ghost" onClick=${P.clr}>Очистить</button></div>
+<div class="tw"><table><thead><tr><th></th>${L.map(b=>h`<th key=${b.id} style=${{color:"var(--t)",width:"auto"}}>${full(b)}<br/><button class="back" onClick=${()=>P.tc(b.id)}>✕ убрать</button></th>`)}</tr></thead>
+<tbody>${R.map(r=>{const vals=r[2]?L.map(r[2]):[];const best=r[3]?(r[3]>0?Math.max(...vals):Math.min(...vals)):null;
+return h`<tr key=${r[0]}><th>${r[0]}</th>${L.map((b,i)=>h`<td key=${b.id} class=${best!==null&&vals[i]===best?"best":""}>${r[1](b)}</td>`)}</tr>`})}
+<tr><th></th>${L.map(b=>h`<td key=${b.id}><button class="btn" style=${{padding:"8px 14px"}} onClick=${()=>go("bike-"+b.id)}>Подробнее</button></td>`)}</tr></tbody></table></div>
+<p style=${{color:"var(--m)",fontSize:"14px"}}>Зелёным выделено лучшее значение в строке.</p></div></section></div>`}
+
+function Favs({P,go}){const L=bikes.filter(b=>P.fav.includes(b.id));
+ return h`<div class="pg"><section class="sec"><div class="w"><div class="hd"><h2>Моё <i>избранное</i></h2></div>
+${L.length?h`<div class="grid">${L.map(b=>h`<${Card} key=${b.id} b=${b} go=${go} fav=${true} cmp=${P.cmp.includes(b.id)} tf=${P.tf} tc=${P.tc}/>`)}</div>`:h`<div class="empty"><p>Здесь пока пусто. Нажмите ♡ на карточке мотоцикла.</p><button class="btn" onClick=${()=>go("catalog")}>В каталог</button></div>`}</div></section></div>`}
+
+function Guide({tab,go,P}){
+ const T=SECT.find(s=>s[0]===tab)||SECT[0];
+ let body;
+ if(T[0]==="rating")body=[...bikes].sort((a,b)=>b.r-a.r).slice(0,8).map((b,i)=>h`<div class="li" key=${b.id}><span class="n">${i+1}</span><div><h3>${full(b)}</h3><p>${b.cc} см³ · ${b.hp} л.с. · ${money(b.price)}</p></div><div class="sc">★ ${b.r}<br/><button class="btn ghost" style=${{padding:"6px 12px",fontSize:"12px"}} onClick=${()=>go("bike-"+b.id)}>Открыть</button></div></div>`);
+ else if(T[0]==="gear")body=h`<div class="grid">${G.gear.map(g=>h`<div class="tile" key=${g[0]} style=${{cursor:"default"}}><h3>${g[0]}</h3><div class="pr" style=${{fontSize:"22px"}}>${g[1]}</div><p>${g[2]}</p></div>`)}</div>`;
+ else if(T[0]==="news")body=G.news.map((n,i)=>h`<div class="li" key=${i}><div><small style=${{color:"var(--g)"}}>${n[0]}</small><h3>${n[1]}</h3></div></div>`);
+ else body=G[T[0]].map((x,i)=>h`<div class="li" key=${i}><span class="n">${i+1}</span><div><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`);
+ return h`<div class="pg"><section class="sec"><div class="w"><div class="hd"><div><h2>${T[1]}</h2><p>${T[2]}</p></div></div>
+<div class="tabs">${SECT.map(s=>h`<button key=${s[0]} class=${s[0]===T[0]?"on":""} onClick=${()=>go("guide-"+s[0])}>${s[1]}</button>`)}</div>${body}</div></section></div>`}
+
+function Contact({inq,setInq}){
+ const [d,setD]=useState({name:"",phone:"",msg:""});const [st,setSt]=useState("");
+ const [q,setQ]=useState(()=>({a:2+Math.floor(Math.random()*8),b:2+Math.floor(Math.random()*8)}));const t0=useMemo(()=>Date.now(),[]);
+ const send=async()=>{
+  const n=Date.now(),L=sec.limit();
+  if(L.left>0)return setSt("e:Слишком много попыток. Подождите "+L.left+" с");
+  if(d.web){sec.block("honeypot");return setSt("ok")}
+  if(navigator.webdriver){sec.block("webdriver");return setSt("e:Автоматические запросы запрещены")}
+  if(n-t0<3000){sec.block("too-fast");return setSt("e:Слишком быстро — подождите пару секунд")}
+  if(+d.ans!==q.a+q.b){const o=sec.g();o.fails=(o.fails||0)+1;if(o.fails>=3){o.lock=n+60000;o.fails=0}sec.s(o);sec.block("captcha");setQ({a:2+Math.floor(Math.random()*8),b:2+Math.floor(Math.random()*8)});setD({...d,ans:""});return setSt("e:Неверный ответ на проверку")}
+  if(d.name.trim().length<2)return setSt("e:Введите имя");
+  if(d.phone.replace(/\D/g,"").length<10)return setSt("e:Введите корректный телефон");
+  const msg=clean(d.msg||"");
+  if(/https?:|www[.]/i.test(msg)){sec.block("links");return setSt("e:Ссылки в сообщении запрещены")}
+  if(L.full){sec.block("rate");return setSt("e:Лимит: 3 заявки за 10 минут")}
+  L.o.sent.push(n);sec.s(L.o);
+  const lead={name:clean(d.name).slice(0,80),phone:clean(d.phone).slice(0,30),model:inq,msg,t:n,done:false};
+  setSt("ok");setD({name:"",phone:"",msg:""});setQ({a:2+Math.floor(Math.random()*8),b:2+Math.floor(Math.random()*8)});
+  api("lead",{method:"POST",body:JSON.stringify({...lead,web:d.web||"",el:n-t0})}).catch(()=>setSt("e:Не удалось отправить заявку. Напишите нам в WhatsApp"));};
+ const txt=encodeURIComponent("Здравствуйте! Интересует: "+(inq||"консультация по мотоциклам"));
+ return h`<div class="pg"><section class="sec"><div class="w" style=${{maxWidth:"720px"}}><div class="hd"><div><h2>Свяжитесь <i>с нами</i></h2><p>Ответим в течение 15 минут в рабочее время</p></div></div>
+<form onSubmit=${e=>e.preventDefault()}>
+<input placeholder="Ваше имя" value=${d.name} onInput=${e=>setD({...d,name:e.target.value})}/>
+<input type="tel" placeholder="Телефон, +7…" value=${d.phone} onInput=${e=>setD({...d,phone:e.target.value})}/>
+<select value=${inq} onChange=${e=>setInq(e.target.value)}><option value="">Интересующая модель (любая)</option>${bikes.map(b=>h`<option key=${b.id}>${full(b)}</option>`)}</select>
+<textarea rows="4" placeholder="Сообщение" value=${d.msg} onInput=${e=>setD({...d,msg:e.target.value})}></textarea>
+<input name="website" tabindex="-1" autocomplete="off" aria-hidden="true" value=${d.web||""} onInput=${e=>setD({...d,web:e.target.value})} style=${{position:"absolute",left:"-9999px",opacity:0,height:0,width:0}}/>
+<input inputmode="numeric" placeholder=${"Защита от ботов: "+q.a+" + "+q.b+" = ?"} value=${d.ans||""} onInput=${e=>setD({...d,ans:e.target.value})}/>
+${st.startsWith("e:")&&h`<div class="er">${st.slice(2)}</div>`}${st==="ok"&&h`<div class="ok">Спасибо! Заявка принята — мы скоро свяжемся с вами.</div>`}
+<button class="btn" onClick=${send}>Отправить заявку</button>
+<div class="row"><a class="btn ghost" href=${WA+"?text="+txt} target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href=${TG} target="_blank" rel="noopener">Telegram</a></div></form></div></section></div>`}
+
+/* ---------- ЗАЩИТА И АДМИНКА ---------- */
+const api=(p,o={})=>fetch("/api/"+p,{credentials:"same-origin",headers:{"Content-Type":"application/json"},...o}).then(r=>r.ok?r.json():Promise.reject(r.status));
+const sec={
+ g(){try{return Object.assign({blocked:0,log:[],sent:[],lock:0,fails:0},JSON.parse(localStorage.getItem("ex-sec")))}catch(e){return{blocked:0,log:[],sent:[],lock:0,fails:0}}},
+ s(o){try{localStorage.setItem("ex-sec",JSON.stringify(o))}catch(e){}},
+ block(w){const o=sec.g();o.blocked++;o.log=[{t:Date.now(),w},...o.log].slice(0,30);sec.s(o)},
+ limit(){const o=sec.g(),n=Date.now();o.sent=o.sent.filter(t=>n-t<6e5);return{o,left:o.lock>n?Math.ceil((o.lock-n)/1000):0,full:o.sent.length>=3}}
+};
+const clean=s=>String(s).replace(/<[^>]*>/g,"").replace(/[\u0000-\u001f]/g," ").trim().slice(0,1000);
+
+function Admin({adm,cfg,save,onLogin}){
+ const [pw,setPw]=useState(""),[er,setEr]=useState(""),[tab,setTab]=useState("ov"),[leads,setLeads]=useState(null),[ed,setEd]=useState(null),[dl,setDl]=useState(0),[S,setS]=useState(sec.g()),[note,setNote]=useState("");
+ const [ss,setSs]=useState({wa:cfg.wa||"77010000000",tg:cfg.tg||"endurox_kz",banner:cfg.banner||""});
+ const load=()=>api("leads").then(r=>setLeads(r.leads)).catch(()=>setLeads([]));
+ useEffect(()=>{if(adm)load()},[adm]);
+ if(!adm)return h`<div class="pg"><div class="w" style=${{maxWidth:"420px",padding:"80px 20px"}}><form onSubmit=${e=>{e.preventDefault();api("login",{method:"POST",body:JSON.stringify({password:pw})}).then(()=>onLogin()).catch(()=>setEr("Неверный пароль или слишком много попыток"))}}><h2>Вход для админа</h2><input type="password" placeholder="Пароль" autocomplete="current-password" value=${pw} onInput=${e=>setPw(e.target.value)}/>${er&&h`<div class="er">${er}</div>`}<button class="btn">Войти</button></form></div></div>`;
+ const doSave=async p=>{const ok=await save(p);setNote(ok?"Сохранено ✓":"Применено только локально — база данных недоступна");setTimeout(()=>setNote(""),3500)};
+ const lead=async(id,x)=>{try{await api("leads?id="+encodeURIComponent(id),{method:x?"DELETE":"PATCH"});load()}catch(e){setNote("Ошибка операции")}};
+ const F=[["brand","Бренд","text"],["name","Модель","text"],["cc","Объём, см³","number"],["hp","Мощность, л.с.","number"],["price","Цена, ₸","number"],["year","Год","number"],["r","Рейтинг","number"]];
+ const saveBike=()=>{if(!ed.brand||!ed.name)return setNote("Укажите бренд и модель");
+  const nb={...ed,cc:+ed.cc||0,hp:+ed.hp||0,price:+ed.price||0,year:+ed.year||2024,r:+ed.r||8,desc:ed.desc||"",id:ed.id||Math.max(0,...bikes.map(b=>b.id))+1};
+  doSave({bikes:bikes.some(b=>b.id===nb.id)?bikes.map(b=>b.id===nb.id?nb:b):[...bikes,nb]});setEd(null)};
+ const T=[["ov","Обзор"],["cat","Каталог"],["ld","Заявки"+(leads?" ("+leads.filter(l=>!l.done).length+")":"")],["sc","Защита"],["st","Настройки"]];
+ const sm={padding:"6px 12px",fontSize:"12px"};
+ return h`<div class="pg"><section class="sec"><div class="w"><div class="hd"><div><h2>Панель <i>администратора</i></h2><p>${note||"Каталог, заявки, защита и настройки сайта"}</p></div><button class="btn ghost" onClick=${()=>api("logout",{method:"POST"}).then(onLogin)}>Выйти</button></div>
+<div class="tabs">${T.map(t=>h`<button key=${t[0]} class=${tab===t[0]?"on":""} onClick=${()=>setTab(t[0])}>${t[1]}</button>`)}</div>
+${tab==="ov"&&h`<div><div class="stats" style=${{marginBottom:"20px"}}><div><b>${bikes.length}</b><span>моделей</span></div><div><b>${BRANDS.length}</b><span>брендов</span></div><div><b>${leads?leads.length:"…"}</b><span>заявок</span></div><div><b>${S.blocked}</b><span>блокировок ботов</span></div></div>
+<div class="li"><div><h3>Вы вошли как владелец</h3><p>Изменения каталога и настроек сразу видят все посетители. Заявки доступны только администраторам.</p></div></div></div>`}
+${tab==="cat"&&h`<div><div class="row" style=${{marginBottom:"16px"}}><button class="btn" onClick=${()=>setEd({brand:"",name:"",cond:"new",desc:""})}>+ Добавить мотоцикл</button><button class="btn ghost" onClick=${()=>doSave({bikes:DEFB})}>Сбросить к стандартному</button></div>
+${ed&&h`<div class="fl">${F.map(f=>h`<label key=${f[0]}>${f[1]}<input type=${f[2]} value=${ed[f[0]]??""} onInput=${e=>setEd({...ed,[f[0]]:e.target.value})}/></label>`)}
+<label>Состояние<select value=${ed.cond} onChange=${e=>setEd({...ed,cond:e.target.value})}><option value="new">Новый</option><option value="used">Б/У</option></select></label>
+<label style=${{gridColumn:"1/-1"}}>Описание<input type="text" value=${ed.desc||""} onInput=${e=>setEd({...ed,desc:e.target.value})}/></label>
+<label>&nbsp;<button class="btn" onClick=${saveBike}>Сохранить</button></label><label>&nbsp;<button class="btn ghost" onClick=${()=>setEd(null)}>Отмена</button></label></div>`}
+${bikes.map(b=>h`<div class="li" key=${b.id}><div><h3>${full(b)}</h3><p>${b.cc} см³ · ${b.hp} л.с. · ${money(b.price)} · ${b.year} · ${b.cond==="new"?"Новый":"Б/У"}</p></div><div class="sc"><button class="btn ghost" style=${sm} onClick=${()=>setEd(b)}>Изменить</button> <button class="btn ghost" style=${sm} onClick=${()=>{if(dl===b.id){doSave({bikes:bikes.filter(x=>x.id!==b.id)});setDl(0)}else setDl(b.id)}}>${dl===b.id?"Точно удалить?":"Удалить"}</button></div></div>`)}</div>`}
+${tab==="ld"&&(leads===null?h`<p class="empty">Загрузка…</p>`:leads.length?leads.map(l=>h`<div class="li" key=${l.id} style=${{opacity:l.done?.55:1}}><div><h3>${l.name} · ${l.phone}</h3><p>${l.model||"Любая модель"} — ${l.msg||"без сообщения"}<br/>${new Date(l.t).toLocaleString("ru-RU")}</p></div><div class="sc">${!l.done&&h`<button class="btn ghost" style=${sm} onClick=${()=>lead(l.id)}>Обработано</button>`} <button class="btn ghost" style=${sm} onClick=${()=>lead(l.id,1)}>✕</button></div></div>`):h`<p class="empty">Заявок пока нет.</p>`)}
+${tab==="sc"&&h`<div><div class="li"><div><h3>Защита формы заявок</h3><p>Скрытая ловушка-honeypot · проверка «2 + 3» · не менее 3 сек. до отправки · лимит 3 заявки за 10 мин · блок на 60 сек. после 3 неверных проверок · определение автоматизации (webdriver) · очистка HTML и запрет ссылок</p></div></div>
+<div class="li"><div><h3>Заблокировано на этом устройстве: ${S.blocked}</h3><p>${S.log.length?S.log.slice(0,10).map(x=>new Date(x.t).toLocaleTimeString("ru-RU")+" — "+x.w).join("; "):"Журнал пуст. Журнал хранится в браузере."}</p></div><div class="sc"><button class="btn ghost" style=${sm} onClick=${()=>{const o={...sec.g(),blocked:0,log:[]};sec.s(o);setS(o)}}>Очистить</button></div></div>
+<div class="li"><div><h3>DDoS</h3><p>Сайт работает на Cloudflare. В панели Cloudflare включите Security → Bots → Bot Fight Mode и правило Rate Limiting для /api/*. Сервер дополнительно ограничивает заявки (3 за 10 минут с одного IP) и попытки входа (5 за 15 минут).</p></div></div></div>`}
+${tab==="st"&&h`<div class="fl" style=${{gridTemplateColumns:"1fr"}}><label>Номер WhatsApp (цифры, с кодом страны)<input type="text" value=${ss.wa} onInput=${e=>setSs({...ss,wa:e.target.value.replace(/[^0-9]/g,"")})}/></label>
+<label>Telegram (имя без @)<input type="text" value=${ss.tg} onInput=${e=>setSs({...ss,tg:e.target.value.replace(/[^A-Za-z0-9_]/g,"")})}/></label>
+<label>Объявление в шапке сайта (пусто — скрыть)<input type="text" value=${ss.banner} onInput=${e=>setSs({...ss,banner:e.target.value.slice(0,160)})}/></label>
+<label>&nbsp;<button class="btn" onClick=${()=>doSave({wa:ss.wa||"77010000000",tg:ss.tg||"endurox_kz",banner:ss.banner})}>Сохранить настройки</button></label></div>`}
+</div></section></div>`}
+
+function App(){
+ const parse=()=>location.hash.slice(1)||"home";
+ const [r,setR]=useState(parse);
+ const [f,setF]=useState(DEF);
+ const [inq,setInq]=useState("");
+ const [menu,setMenu]=useState(false);
+ const ld=(k)=>{try{return JSON.parse(localStorage.getItem(k))||[]}catch(e){return[]}};
+ const [fav,setFav]=useState(()=>ld("ex-fav"));
+ const [cmp,setCmp]=useState([]);
+ const [cfg,setCfg]=useState({}),[banner,setBanner]=useState(""),[ver,setVer]=useState(0),[adm,setAdm]=useState(false);
+ const apply=c=>{if(Array.isArray(c.bikes))setBikes(c.bikes);if(c.wa)WA="https://wa.me/"+c.wa;if(c.tg)TG="https://t.me/"+c.tg;setBanner(c.banner||"");setCfg(c);setVer(v=>v+1)};
+ useEffect(()=>{api("config").then(c=>{if(c&&c.config)apply(c.config)}).catch(()=>{})},[]);
+ const me=()=>api("me").then(r=>setAdm(!!r.admin)).catch(()=>setAdm(false));
+ useEffect(()=>{me()},[]);
+ const save=async p=>{const c={...cfg,bikes,...p};apply(c);try{await api("config",{method:"PUT",body:JSON.stringify(c)});return true}catch(e){return false}};
+ useEffect(()=>{try{localStorage.setItem("ex-fav",JSON.stringify(fav))}catch(e){}},[fav]);
+ useEffect(()=>{const fn=()=>{setR(parse());setMenu(false);window.scrollTo(0,0)};addEventListener("hashchange",fn);return()=>removeEventListener("hashchange",fn)},[]);
+ useEffect(()=>{
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add("in");io.unobserve(t);setTimeout(()=>{t.classList.remove("rv","in");t.style.transitionDelay=""},1500)}}),{threshold:.1});
+  const scan=()=>document.querySelectorAll(".hd,.card,.tile,.li,.stats div,.cta,.det>*,form,.tabs,.fl,.hero h1,.hero p,.hero .row,.hero .bike,footer .w>div").forEach(el=>{if(el.dataset.rv)return;el.dataset.rv=1;const i=[...el.parentNode.children].indexOf(el);el.style.transitionDelay=Math.min(i%4,3)*.12+"s";el.classList.add("rv");io.observe(el)});
+  scan();const mo=new MutationObserver(scan);mo.observe(document.getElementById("root"),{childList:true,subtree:true});
+  return()=>{io.disconnect();mo.disconnect()}},[]);
+const go=x=>{location.hash=x};
+ const tog=(s,set,id,max)=>set(a=>a.includes(id)?a.filter(i=>i!==id):max&&a.length>=max?a:[...a,id]);
+ const P={fav,cmp,tf:id=>tog(fav,setFav,id),tc:id=>{if(!cmp.includes(id)&&cmp.length>=4)return alertBar();tog(cmp,setCmp,id,4)},clr:()=>setCmp([])};
+ const [note,setNote]=useState("");
+ const alertBar=()=>{setNote("Максимум 4 мотоцикла");setTimeout(()=>setNote(""),2000)};
+ const onSearch=v=>{setF(o=>({...o,q:v}));if(r!=="catalog")go("catalog")};
+ const L=[["home","Главная"],["catalog","Каталог"],["compare","Сравнение"],["guide-rating","Журнал"],["favorites","Избранное"],["contact","Контакты"],...(adm?[["admin","Админ"]]:[])];
+ const on=k=>r===k||(k.startsWith("guide")&&r.startsWith("guide"));
+ const badge=k=>k==="compare"&&cmp.length?h`<span class="badge">${cmp.length}</span>`:k==="favorites"&&fav.length?h`<span class="badge">${fav.length}</span>`:null;
+ let page;const [p,a]=r.split("-");
+ if(r==="catalog")page=h`<${Catalog} f=${f} setF=${setF} P=${P} go=${go}/>`;
+ else if(p==="bike")page=h`<${Detail} id=${+a} P=${P} go=${go} setInq=${setInq}/>`;
+ else if(r==="compare")page=h`<${Compare} P=${P} go=${go}/>`;
+ else if(r==="favorites")page=h`<${Favs} P=${P} go=${go}/>`;
+ else if(p==="guide")page=h`<${Guide} tab=${a} go=${go} P=${P}/>`;
+ else if(r==="contact")page=h`<${Contact} inq=${inq} setInq=${setInq}/>`;
+ else if(r==="admin")page=h`<${Admin} adm=${adm} cfg=${cfg} save=${save} onLogin=${me}/>`;
+ else page=h`<${Home} go=${go} P=${P} setF=${setF}/>`;
+ return h`<div>
+<header class="nav"><div class="w"><div class="logo" onClick=${()=>go("home")}>END<b>uro</b> X</div>
+<nav class="links">${L.map(l=>h`<a key=${l[0]} href=${"#"+l[0]} class=${on(l[0])?"on":""}>${l[1]}${badge(l[0])}</a>`)}</nav>
+<${Search} v=${f.q} on=${onSearch}/><button class="burger" aria-label="Меню" onClick=${()=>setMenu(true)}>☰</button></div></header>
+<div class=${"mm"+(menu?" o":"")}><button class="x" aria-label="Закрыть" onClick=${()=>setMenu(false)}>✕</button>
+<${Search} v=${f.q} on=${onSearch}/>${L.map(l=>h`<a key=${l[0]} href=${"#"+l[0]} onClick=${()=>setMenu(false)}>${l[1]}${badge(l[0])}</a>`)}</div>
+${banner&&h`<div class="bn">${banner}</div>`}
+<main key=${r==="admin"?"a":ver}>${page}</main>
+<footer><div class="w"><div><div class="logo">END<b>uro</b> X</div><p>Эндуро-мотоциклы для тех, кто выбирает бездорожье.<br/>Цены ориентировочные, уточняйте у менеджера.</p></div>
+<div><a href="#catalog">Каталог</a><br/><a href="#compare">Сравнение</a><br/><a href="#guide-news">Новости</a><br/><a href="#contact">Контакты</a><br/><a href="#admin">Вход для админа</a></div>
+<div>Шымкент, Казахстан<br/><a href=${WA} target="_blank" rel="noopener">WhatsApp</a> · <a href=${TG} target="_blank" rel="noopener">Telegram</a></div></div></footer>
+${(cmp.length>0||note)&&r!=="compare"&&h`<div class="cmpbar"><span>${note||"В сравнении: "+cmp.length+" / 4"}</span>${cmp.length>1&&h`<button class="btn" onClick=${()=>go("compare")}>Сравнить</button>`}<button class="btn ghost" onClick=${P.clr}>Сбросить</button></div>`}
+<div class="chat"><a class="wa" href=${WA} target="_blank" rel="noopener" aria-label="WhatsApp">WA</a><a class="tg" href=${TG} target="_blank" rel="noopener" aria-label="Telegram">TG</a></div></div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(h`<${App}/>`);
+</script>
+</body>
+</html>
